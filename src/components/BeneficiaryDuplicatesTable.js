@@ -5,6 +5,7 @@ import {
 } from '@material-ui/core';
 import {
   FormattedMessage,
+  QuickSearchBar,
 } from '@stssocialst-stp/fe-core';
 
 const useStyles = makeStyles((theme) => ({
@@ -158,8 +159,17 @@ function BeneficiaryDuplicatesTable({
     }
   }, [completedData]);
 
+  const [searchTerm, setSearchTerm] = useState("");
+
   return (
     <div className={classes.tableContainer}>
+      <div style={{ padding: "8px 0", maxWidth: 420 }}>
+        <QuickSearchBar
+          value={searchTerm}
+          onChange={setSearchTerm}
+          placeholder="Pesquisar por nome, nº id..."
+        />
+      </div>
       <TableContainer className={classes.paper}>
         <Table size="small" className={classes.table} aria-label="dynamic table">
           <TableHead className={classes.header}>
@@ -176,7 +186,11 @@ function BeneficiaryDuplicatesTable({
             </TableRow>
           </TableHead>
           <TableBody>
-            {rows.map((row, rowIndex) => (
+            {rows.map((row, rowIndex) => {
+              if (searchTerm && !JSON.stringify(row).toLowerCase().includes(searchTerm.toLowerCase())) {
+                return null;
+              }
+              return (
               <TableRow
                 key={rowIndex}
                 className={classes.tableRow}
@@ -216,7 +230,8 @@ function BeneficiaryDuplicatesTable({
                   </TableCell>
                 ))}
               </TableRow>
-            ))}
+              );
+            })}
             <TableRow
               className={classes.tableRow}
             >
